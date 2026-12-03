@@ -1,0 +1,30 @@
+name: Profile README
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - .github/workflows/profile.yml
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - .github/workflows/profile.yml
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify profile structure
+        run: |
+          grep -Eq '^# .+' README.md
+          grep -Fx '## Selected projects' README.md
+          grep -F 'https://github.com/tverderesi/' README.md
+          git diff --check HEAD^ HEAD -- README.md
